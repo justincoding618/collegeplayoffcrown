@@ -339,8 +339,9 @@ footer {
 }
 
 .float-center {
-  float: center;
-  margin: 0 auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .float-left {
