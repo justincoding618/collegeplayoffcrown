@@ -11,7 +11,7 @@ const base = "/collegeplayoffcrown";
 loadHeadFeature("stylesheet", `${base}/css/style.css`);
 loadHeadFeature(
   "stylesheet",
-  "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200",
+  "https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap",
 );
 loadHeadFeature(
   "icon",
