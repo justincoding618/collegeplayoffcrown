@@ -1,3 +1,23 @@
+// Define all the functions first
+const loadReusableHTML = function (htmlFile, elementName) {
+  fetch(htmlFile)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`Failed to load nav: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then((HTML) => {
+      const Element = document.getElementById(elementName);
+      if (Element) {
+        Element.innerHTML = HTML;
+      }
+    })
+    .catch((error) => {
+      console.error("Error loading table:", error);
+    });
+};
+
 const loadHeadFeature = function (rel, File, type = "") {
   const link = document.createElement("link");
   link.rel = rel;
@@ -6,13 +26,74 @@ const loadHeadFeature = function (rel, File, type = "") {
   document.head.appendChild(link);
 };
 
-const base = "/collegeplayoffcrown";
+const showSideBar = function () {
+  const sidebar = document.querySelector(".sidebar");
+  sidebar.style.display = "flex";
+};
+const hideSideBar = function () {
+  const sidebar = document.querySelector(".sidebar");
+  sidebar.style.display = "none";
+};
 
-loadHeadFeature("stylesheet", `${base}/css/style.css`);
+function toggleSubMenu(button) {
+  if (!button.nextElementSibling.classList.contains("show")) {
+    closeAllSubMenus();
+  }
+
+  button.nextElementSibling.classList.toggle("show");
+  button.classList.toggle("rotate");
+
+  if (sidebar.classList.contains("close")) {
+    sidebar.classList.toggle("close");
+    toggleButton.classList.toggle("rotate");
+  }
+}
+
+function closeAllSubMenus() {
+  Array.from(sidebar.getElementsByClassName("show")).forEach((ul) => {
+    ul.classList.remove("show");
+    ul.previousElementSibling.classList.remove("rotate");
+  });
+}
+
+$(function () {
+  $("#navbar-placeholder").load("/reusable/navbar.html");
+});
+$(function () {
+  $("#footer").load("/reusable/footer.html");
+});
+
+$(function () {
+  $("#season-nav").load("/reusable/season-navbar.html");
+});
+
+loadReusableHTML("/reusable/cpc-table.html", "season-table");
+loadReusableHTML("/reusable/homefield.html", "homefield");
+loadReusableHTML(
+  "/reusable/homefieldquarterfinal.html",
+  "homefieldquarterfinal",
+);
+loadReusableHTML("/reusable/cpcbowltablevera.html", "cpcbowltablevera");
+loadReusableHTML("/reusable/cpcbowltableverb.html", "cpcbowltableverb");
+loadReusableHTML("/reusable/cpcbowltableverc.html", "cpcbowltableverc");
+
+loadHeadFeature("preconnect", "https://fonts.googleapis.com");
+loadHeadFeature("preconnect", "https://fonts.gstatic.com");
 loadHeadFeature(
   "stylesheet",
   "https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap",
 );
+loadHeadFeature("stylesheet", "/css/style.css");
+loadHeadFeature(
+  "stylesheet",
+  "https://cdn.datatables.net/v/dt/dt-3.1.5/datatables.min.css",
+);
+loadHeadFeature(
+  "stylesheet",
+  "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200",
+);
+loadHeadFeature("stylesheet", "/css/season-infobox.css");
+loadHeadFeature("stylesheet", "/css/bracket.css");
 loadHeadFeature(
   "icon",
   "https://images.icon-icons.com/1465/PNG/512/669americanfootball_100217.png",
