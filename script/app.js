@@ -56,7 +56,7 @@ function closeAllSubMenus() {
   });
 }
 
-const base = "collegeplayoffcrown/";
+const base = "/collegeplayoffcrown";
 
 $(function () {
   $("#navbar-placeholder").load(`${base}/reusable/navbar.html`);
