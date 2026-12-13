@@ -65,6 +65,10 @@ $(function () {
   $("#footer").load(`${base}/reusable/footer.html`);
 });
 
+loadReusableHTML(
+  `${base}/reusable/under-construction.html`,
+  "under-construction",
+);
 loadReusableHTML(`${base}/reusable/cpc-table.html`, "season-table");
 loadReusableHTML(`${base}/reusable/homefield.html`, "homefield");
 loadReusableHTML(
