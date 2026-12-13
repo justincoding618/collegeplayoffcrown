@@ -56,26 +56,24 @@ function closeAllSubMenus() {
   });
 }
 
-$(function () {
-  $("#navbar-placeholder").load("/reusable/navbar.html");
-});
-$(function () {
-  $("#footer").load("/reusable/footer.html");
-});
+const base = "collegeplayoffcrown/";
 
 $(function () {
-  $("#season-nav").load("/reusable/season-navbar.html");
+  $("#navbar-placeholder").load(`${base}/reusable/navbar.html`);
+});
+$(function () {
+  $("#footer").load(`${base}/reusable/footer.html`);
 });
 
-loadReusableHTML("/reusable/cpc-table.html", "season-table");
-loadReusableHTML("/reusable/homefield.html", "homefield");
+loadReusableHTML(`${base}/reusable/cpc-table.html`, "season-table");
+loadReusableHTML(`${base}/reusable/homefield.html`, "homefield");
 loadReusableHTML(
-  "/reusable/homefieldquarterfinal.html",
+  `${base}/reusable/homefieldquarterfinal.html`,
   "homefieldquarterfinal",
 );
-loadReusableHTML("/reusable/cpcbowltablevera.html", "cpcbowltablevera");
-loadReusableHTML("/reusable/cpcbowltableverb.html", "cpcbowltableverb");
-loadReusableHTML("/reusable/cpcbowltableverc.html", "cpcbowltableverc");
+loadReusableHTML(`${base}/reusable/cpcbowltablevera.html`, "cpcbowltablevera");
+loadReusableHTML(`${base}/reusable/cpcbowltableverb.html`, "cpcbowltableverb");
+loadReusableHTML(`${base}/reusable/cpcbowltableverc.html`, "cpcbowltableverc");
 
 loadHeadFeature("preconnect", "https://fonts.googleapis.com");
 loadHeadFeature("preconnect", "https://fonts.gstatic.com");
@@ -83,7 +81,7 @@ loadHeadFeature(
   "stylesheet",
   "https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap",
 );
-loadHeadFeature("stylesheet", "/css/style.css");
+loadHeadFeature("stylesheet", `${base}/css/style.css`);
 loadHeadFeature(
   "stylesheet",
   "https://cdn.datatables.net/v/dt/dt-3.1.5/datatables.min.css",
