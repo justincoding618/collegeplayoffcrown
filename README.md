@@ -23,4 +23,4 @@ A website that talks in-depth about providing an additional postseason opportuni
 
 ## Live Demo
 
-Website is currently under construction! Check back another time.
+You can check out the home website here: https://justincoding618.github.io/collegeplayoffcrown/ (other sections of the website are currently under construction)
