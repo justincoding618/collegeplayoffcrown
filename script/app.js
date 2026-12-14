@@ -58,16 +58,9 @@ function closeAllSubMenus() {
 
 const base = "/collegeplayoffcrown";
 
-$(function () {
-  $("#navbar-placeholder").load(`${base}/reusable/navbar.html`);
-});
-$(function () {
-  $("#footer").load(`${base}/reusable/footer.html`);
-});
-$(function () {
-  $("#season-nav").load(`${base}/reusable/season-navbar.html`);
-});
-
+loadReusableHTML(`${base}/reusable/navbar.html`, "navbar-placeholder");
+loadReusableHTML(`${base}/reusable/footer.html`, "footer");
+loadReusableHTML(`${base}/reusable/season-navbar.html`, "season-nav");
 loadReusableHTML(
   `${base}/reusable/under-construction.html`,
   "under-construction",
