@@ -68,10 +68,13 @@ const buildSeasonNavigationInfobox = async function () {
     `;
 };
 
-fetch("/json/season-nav-infobox.json")
+fetch(`${base}/json/season-nav-infobox.json`)
   .then((response) => response.json())
   .then((data) => {
-    seasons = data;
+    seasons = data.map((season) => ({
+      ...season,
+      path: `${base}${season.path}`,
+    }));
     buildSeasonNavigationInfobox();
   })
   .catch((error) => console.error("Error fetching JSON:", error));
