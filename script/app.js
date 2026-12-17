@@ -90,8 +90,8 @@ loadHeadFeature(
   "stylesheet",
   "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200",
 );
-loadHeadFeature("stylesheet", "/css/season-infobox.css");
-loadHeadFeature("stylesheet", "/css/bracket.css");
+loadHeadFeature("stylesheet", `${base}/css/season-infobox.css`);
+loadHeadFeature("stylesheet", `${base}/css/bracket.css`);
 loadHeadFeature(
   "icon",
   "https://images.icon-icons.com/1465/PNG/512/669americanfootball_100217.png",
