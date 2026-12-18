@@ -24,7 +24,7 @@ const loadReusableSortableTableHTML = function (
 };
 
 loadReusableSortableTableHTML(
-  "/reusable/cpc-appearances-table.html",
+  `${base}/reusable/cpc-appearances-table.html`,
   "cpc-appearances-table",
   "cpc-appearances",
 );
